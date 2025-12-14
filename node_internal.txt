@@ -1,0 +1,37 @@
+1.What is the Node.js Event Loop?
+هي عامله زي while(true) 
+بيبيقي عندي timerOperation , longRunningOperation, osOperation
+فا ده الشكل while(timerOperation.length||longRunningOperation.length||osOperation.length)
+وبيبقي في حاجات ليها اوليات عن التانيه 
+الخلاصه event loop is what allows Node.js to perform non-blocking I/O operations
+
+2.What is Libuv and What Role Does It Play in Node.js?
+هي عباره عن cross-platform C library that provides an event loop and asynchronous I/O 
+مسؤله اني باخد منها كل low level function زي fs and http 
+
+3.How Does Node.js Handle Asynchronous Operations Under the Hood?
+combination of a single-threaded Event Loop, the libuv library, and a hidden thread pool  باستخدام 
+
+4.What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+Call Stack
+المكان اللي Node.js بينفّذ فيه الكود.
+أي function تتنادي تدخل الـ Stack
+لما تخلص  تطلع
+لو فيه كود تقيل  يعلّق البرنامج
+Event Queue
+طابور فيه  callbacks الجاهزة للتنفيذ
+زي:setTimeout ,callbacks بتاعت I/O
+بتستنى لما Call Stack يفضى
+
+5.What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+Node شغاله بي thread واحد بس للكود العادي 
+بس لو مثلا جيت اقرا ملف او اعمل تشفير وكده
+بيحصل threadPool (مجموعة Threads في الخلفية)
+الاساسي 4 
+بزودهم بي command (UV_THREADPOOL_SIZE=8 node app.js) 
+
+
+6.How Does Node.js Handle Blocking and Non-Blocking Code Execution?
+أي كود Non-Blocking (زي fs.readFile أو setTimeout):
+Event Loop ما يوقفش التنفيذ  يتحط في 
+Node يكمل شغله ويرجع له لما يخلص.
